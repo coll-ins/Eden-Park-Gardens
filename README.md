@@ -11,9 +11,9 @@ npm run dev
 
 Create a production build with `npm run build`.
 
-## Deploy on Vercel
+## Deploy on Render
 
-Import `coll-ins/Eden-Park-Gardens` into Vercel and deploy. `vercel.json` configures the production build and `dist` output, and routes client-side pages through the app so links such as `/events` work when opened directly. New commits pushed to `main` can then trigger Vercel deployments automatically.
+In Render, create a new Blueprint and connect `coll-ins/Eden-Park-Gardens`. `render.yaml` configures a static site, builds with `npm run build`, publishes `dist`, and rewrites client-side routes so paths such as `/events` work when opened directly. After the first deployment, pushes to `main` can trigger automatic deploys.
 
 ## Demo details to confirm
 
