@@ -11,6 +11,10 @@ npm run dev
 
 Create a production build with `npm run build`.
 
+## Deploy on Vercel
+
+Import `coll-ins/Eden-Park-Gardens` into Vercel and deploy. `vercel.json` configures the production build and `dist` output, and routes client-side pages through the app so links such as `/events` work when opened directly. New commits pushed to `main` can then trigger Vercel deployments automatically.
+
 ## Demo details to confirm
 
 - `public/images/eden-park/` contains photos from Eden Park Gardens' official Instagram posts, used with permission. The footer links each source post. Photo paths and alt text are centralized in `src/data/site.ts`; accommodation imagery shows the gardens because no room interiors were present in the linked public galleries.
