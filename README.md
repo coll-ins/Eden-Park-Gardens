@@ -14,7 +14,7 @@ Create a production build with `npm run build`.
 ## Demo details to confirm
 
 - `public/images/eden-park/` contains photos from Eden Park Gardens' official Instagram posts, used with permission. The footer links each source post. Photo paths and alt text are centralized in `src/data/site.ts`; accommodation imagery shows the gardens because no room interiors were present in the linked public galleries.
-- Confirm phone, email and social links before publishing; no contact details are invented here.
+- Confirm the phone/WhatsApp number sourced from Eden Park Gardens' official Facebook profile, email and social links before publishing.
 - Confirm menu and kids activity prices, weekend hours, activity availability, cottage details and event services with management.
 - The map uses a place-name search, not a fabricated pin or coordinates.
 - Forms only validate locally and display a demonstration confirmation. No data is sent or stored.

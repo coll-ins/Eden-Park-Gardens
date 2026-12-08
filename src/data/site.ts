@@ -10,8 +10,14 @@ export const siteConfig = {
   demoEnabled: true,
   demoNotice: 'Concept preview · Eden Park photos used with permission',
   priceNotice: 'Indicative demonstration price · confirm with management',
-  contactEmail: 'Contact details to be confirmed',
-  phone: 'Phone number to be confirmed',
+  contactEmail: 'Email details to be confirmed',
+  phone: '+254 708 827 079',
+  phoneDial: '+254708827079',
+  whatsappNumber: '254708827079',
+  socialLinks: {
+    facebook: 'https://www.facebook.com/Edenparkgrdn',
+    instagram: 'https://www.instagram.com/edenpark_gikambura/',
+  },
   hours: [
     { days: 'Monday–Friday', hours: '8:00 AM–10:00 PM' },
     { days: 'Saturday–Sunday', hours: 'Open 24 hours' },

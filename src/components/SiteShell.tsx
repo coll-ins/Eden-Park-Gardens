@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUpRight, Leaf, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Leaf, Menu, MessageCircle, Phone, X } from 'lucide-react'
 import { motion } from 'motion/react'
 import { navigation, siteConfig } from '../data/site'
 
@@ -37,8 +37,11 @@ function SiteHeader() {
       <div className="nav-shell page-wrap">
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Link className="wordmark" to="/" aria-label="Eden Park Gardens home">
-          <Leaf aria-hidden="true" size={22} strokeWidth={1.6} />
-          <span>{siteConfig.name}</span>
+          <Leaf aria-hidden="true" size={30} strokeWidth={1.6} />
+          <span className="wordmark-copy">
+            <span>{siteConfig.name}</span>
+            <small>Fun under the sun</small>
+          </span>
         </Link>
         <nav className={`primary-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation" id="primary-navigation">
           {navigation.map((item) => (
@@ -56,9 +59,6 @@ function SiteHeader() {
             Make an enquiry <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </nav>
-        <Link className="button button-dark nav-cta desktop-cta" to="/contact#enquiry">
-          Make an enquiry <ArrowUpRight size={16} aria-hidden="true" />
-        </Link>
         <button
           className="menu-toggle"
           type="button"
@@ -82,10 +82,21 @@ function SiteFooter() {
           <div className="footer-brand">
             <Link className="wordmark footer-wordmark" to="/">
               <Leaf aria-hidden="true" size={22} strokeWidth={1.6} />
-              <span>{siteConfig.name}</span>
+              <span className="wordmark-copy">
+                <span>{siteConfig.name}</span>
+                <small>Fun under the sun</small>
+              </span>
             </Link>
             <p>{siteConfig.description}</p>
             <p className="footer-address">{siteConfig.address}</p>
+            <div className="footer-social-links" aria-label="Eden Park Gardens social media">
+              <a href={siteConfig.socialLinks.facebook} aria-label="Eden Park Gardens on Facebook" rel="noreferrer" target="_blank">
+                <span aria-hidden="true" className="social-monogram">f</span>
+              </a>
+              <a href={siteConfig.socialLinks.instagram} aria-label="Eden Park Gardens on Instagram" rel="noreferrer" target="_blank">
+                <span aria-hidden="true" className="social-monogram">ig</span>
+              </a>
+            </div>
           </div>
           <div className="footer-column">
             <h2>Visit</h2>
@@ -102,7 +113,7 @@ function SiteFooter() {
           </div>
           <div className="footer-column">
             <h2>Contact</h2>
-            <p>{siteConfig.phone}</p>
+            <a href={`tel:${siteConfig.phoneDial}`}>{siteConfig.phone}</a>
             <p>{siteConfig.contactEmail}</p>
             <p className="footer-small">{siteConfig.landmarks}</p>
           </div>
@@ -131,8 +142,33 @@ export function SiteLayout() {
       <main id="main-content">
         <Outlet />
       </main>
+      <FloatingActions />
       <SiteFooter />
     </>
+  )
+}
+
+function FloatingActions() {
+  const message = encodeURIComponent('Hello, I would like to plan a visit to Eden Park Gardens.')
+  return (
+    <div aria-label="Quick contact" className="floating-actions">
+      <a
+        aria-label={`Call Eden Park Gardens at ${siteConfig.phone}`}
+        className="floating-action call-action"
+        href={`tel:${siteConfig.phoneDial}`}
+      >
+        <Phone aria-hidden="true" size={23} />
+      </a>
+      <a
+        aria-label="Chat with Eden Park Gardens on WhatsApp"
+        className="floating-action whatsapp-action"
+        href={`https://wa.me/${siteConfig.whatsappNumber}?text=${message}`}
+        rel="noreferrer"
+        target="_blank"
+      >
+        <MessageCircle aria-hidden="true" size={25} />
+      </a>
+    </div>
   )
 }
 

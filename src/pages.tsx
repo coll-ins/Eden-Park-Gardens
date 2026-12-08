@@ -2,8 +2,12 @@ import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   MapPin,
+  Pause,
+  Play,
 } from 'lucide-react'
 import {
   activities,
@@ -22,7 +26,7 @@ import {
   PageTitle,
   SectionHeading,
 } from './components/SiteShell'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 function ExperienceRows() {
   return (
@@ -44,17 +48,125 @@ function ExperienceRows() {
   )
 }
 
+const heroSlides = [
+  { label: 'Garden dining', image: images.garden },
+  { label: 'Outdoor events', image: images.event },
+  { label: 'Kids fun', image: images.play },
+  { label: 'Nyama choma', image: images.food },
+]
+
+function HomeHeroCarousel() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % heroSlides.length)
+    }, 6500)
+    return () => window.clearInterval(timer)
+  }, [paused])
+
+  const moveSlide = (offset: number) => {
+    setActiveIndex((index) => (index + offset + heroSlides.length) % heroSlides.length)
+  }
+
+  return (
+    <section
+      aria-label="Eden Park Gardens highlights"
+      aria-roledescription="carousel"
+      className="hero-carousel"
+      id="top"
+    >
+      <div className="hero-carousel-images">
+        {heroSlides.map((slide, index) => (
+          <img
+            aria-hidden={index !== activeIndex}
+            alt={index === activeIndex ? slide.image.alt : ''}
+            className={index === activeIndex ? 'is-active' : ''}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            key={slide.image.src}
+            src={slide.image.src}
+          />
+        ))}
+      </div>
+      <div aria-hidden="true" className="hero-carousel-shade" />
+      <div className="hero-carousel-content">
+        <p className="hero-carousel-eyebrow">Eden Park Gardens · Gikambura</p>
+        <h1>Eden Park Gardens</h1>
+        <p className="hero-carousel-subtitle">Gardens &amp; Restaurant</p>
+        <p className="hero-carousel-tagline">Fun under the sun</p>
+        <p className="hero-carousel-lead">
+          Garden dining, kids’ activities and outdoor celebrations in Gikambura.
+        </p>
+        <div aria-label="Follow Eden Park Gardens" className="hero-social-links">
+          <a href={siteConfig.socialLinks.facebook} aria-label="Eden Park Gardens on Facebook" rel="noreferrer" target="_blank">
+            <span aria-hidden="true" className="social-monogram">f</span>
+          </a>
+          <a href={siteConfig.socialLinks.instagram} aria-label="Eden Park Gardens on Instagram" rel="noreferrer" target="_blank">
+            <span aria-hidden="true" className="social-monogram">ig</span>
+          </a>
+        </div>
+        <div className="hero-actions">
+          <Link className="button button-hero-primary" to="/restaurant#menu">
+            View menu
+          </Link>
+          <Link className="button button-hero-secondary" to="/contact#location">
+            Plan your visit
+          </Link>
+        </div>
+      </div>
+      <button
+        aria-label="Previous featured photo"
+        className="hero-arrow hero-arrow-previous"
+        onClick={() => moveSlide(-1)}
+        type="button"
+      >
+        <ChevronLeft aria-hidden="true" size={30} />
+      </button>
+      <button
+        aria-label="Next featured photo"
+        className="hero-arrow hero-arrow-next"
+        onClick={() => moveSlide(1)}
+        type="button"
+      >
+        <ChevronRight aria-hidden="true" size={30} />
+      </button>
+      <div className="hero-carousel-controls">
+        <div aria-label="Choose a featured photo" className="hero-slide-dots" role="group">
+          {heroSlides.map((slide, index) => (
+            <button
+              aria-label={`Show ${slide.label} photo`}
+              aria-pressed={activeIndex === index}
+              className={activeIndex === index ? 'active' : ''}
+              key={slide.label}
+              onClick={() => setActiveIndex(index)}
+              type="button"
+            />
+          ))}
+        </div>
+        <button
+          aria-label={paused ? 'Resume automatic photo rotation' : 'Pause automatic photo rotation'}
+          aria-pressed={paused}
+          className="hero-playback-toggle"
+          onClick={() => setPaused((value) => !value)}
+          type="button"
+        >
+          {paused ? <Play aria-hidden="true" size={15} /> : <Pause aria-hidden="true" size={15} />}
+        </button>
+      </div>
+      <a className="hero-scroll-link" href="#experiences">
+        Explore Eden Park <ArrowRight aria-hidden="true" size={15} />
+      </a>
+    </section>
+  )
+}
+
 export function HomePage() {
   return (
     <>
       <PageTitle title="Gardens, dining and events in Gikambura" description={siteConfig.description} />
-      <PageHero
-        eyebrow="Eden Park Gardens · Gikambura"
-        title="Dining and family fun in Gikambura."
-        body="A destination for Kenyan meals, children's activities, outdoor celebrations and cottage stays in Gikambura."
-        image={images.garden}
-        action="Make an enquiry"
-      />
+      <HomeHeroCarousel />
       <section className="content-section intro-section">
         <div className="page-wrap intro-grid">
           <div>
@@ -516,9 +628,10 @@ export function ContactPage() {
         <div className="page-wrap contact-layout">
           <div className="contact-details">
             <p className="eyebrow">Get in touch</p>
-            <h2>Contact details need confirmation.</h2>
-            <p>Phone and email details still need management confirmation before publication.</p>
-            <p>{siteConfig.phone}</p>
+            <h2>Call or message the team.</h2>
+            <p>Phone and WhatsApp details are listed on Eden Park Gardens’ official Facebook page. Email still needs confirmation.</p>
+            <p><a href={`tel:${siteConfig.phoneDial}`}>{siteConfig.phone}</a></p>
+            <p><a href={`https://wa.me/${siteConfig.whatsappNumber}`} rel="noreferrer" target="_blank">Chat on WhatsApp</a></p>
             <p>{siteConfig.contactEmail}</p>
           </div>
           <EnquiryForm kind="general" title="Send a general enquiry." />
